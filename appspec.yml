@@ -1,0 +1,12 @@
+version: 0.0
+os: linux
+files:
+  - source: /index.html
+    destination: /var/www/html/
+hooks:
+  BeforeInstall:
+    - location: scripts/clean.sh
+      runas: root
+  ApplicationStart:
+    - location: scripts/restart.sh
+      runas: root
